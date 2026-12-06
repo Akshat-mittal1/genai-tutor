@@ -1,0 +1,12 @@
+@echo off
+cd /d "%~dp0"
+if not exist ".venv\Scripts\python.exe" goto nosetup
+echo Starting the tutor. Keep this window open. Press Ctrl+C to stop.
+".venv\Scripts\python.exe" -m streamlit run app.py
+pause
+exit /b 0
+
+:nosetup
+echo Run setup.bat first.
+pause
+exit /b 1
